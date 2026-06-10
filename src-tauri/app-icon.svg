@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="Notepad++ notes app icon">
+  <defs>
+    <linearGradient id="bg" x1="8%" y1="0%" x2="92%" y2="100%">
+      <stop offset="0%" stop-color="#0b1d36"/>
+      <stop offset="45%" stop-color="#143a6e"/>
+      <stop offset="100%" stop-color="#1d5a9e"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#eef2f7"/>
+    </linearGradient>
+    <linearGradient id="folderTab" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3d7dd9"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="pen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#7dd3fc"/>
+    </linearGradient>
+    <filter id="drop" x="-12%" y="-12%" width="124%" height="124%">
+      <feDropShadow dx="0" dy="18" stdDeviation="28" flood-color="#000000" flood-opacity="0.38"/>
+    </filter>
+  </defs>
+
+  <!-- Squircle plate -->
+  <rect x="64" y="64" width="896" height="896" rx="208" ry="208" fill="url(#bg)" filter="url(#drop)"/>
+
+  <!-- Subtle vignette -->
+  <rect x="64" y="64" width="896" height="896" rx="208" ry="208" fill="none" stroke="#000000" stroke-opacity="0.12" stroke-width="4"/>
+
+  <!-- Note page -->
+  <g transform="translate(0 8)">
+    <rect x="208" y="200" width="560" height="640" rx="36" ry="36" fill="url(#paper)" stroke="#c8d4e4" stroke-width="3"/>
+    <!-- Folder / tree tab -->
+    <path d="M 208 236 L 208 292 Q 208 268 232 256 L 360 256 Q 392 256 408 284 L 420 312 L 768 312 L 768 236 Z" fill="url(#folderTab)" opacity="0.95"/>
+    <rect x="232" y="268" width="120" height="44" rx="10" fill="#ffffff" fill-opacity="0.22"/>
+
+    <!-- Text lines -->
+    <rect x="268" y="384" width="440" height="22" rx="11" fill="#94a3b8" fill-opacity="0.55"/>
+    <rect x="268" y="430" width="380" height="22" rx="11" fill="#94a3b8" fill-opacity="0.42"/>
+    <rect x="268" y="476" width="400" height="22" rx="11" fill="#94a3b8" fill-opacity="0.35"/>
+
+    <!-- Cursor / caret -->
+    <path d="M 688 360 L 688 520 L 664 488 L 640 520 L 640 360 Z" fill="url(#pen)" stroke="#0c4a6e" stroke-width="2" stroke-opacity="0.35" stroke-linejoin="round"/>
+
+    <!-- Pen shaft hint -->
+    <line x1="664" y1="360" x2="664" y2="300" stroke="#bae6fd" stroke-width="14" stroke-linecap="round" opacity="0.9"/>
+    <circle cx="664" cy="286" r="16" fill="#f0f9ff" stroke="#38bdf8" stroke-width="3"/>
+  </g>
+</svg>

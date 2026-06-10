@@ -1,0 +1,714 @@
+/* ========================================
+   Notepad++ - 现代笔记编辑器全局样式
+   设计原则：简洁、专业、流畅
+   ======================================== */
+
+/* ========================================
+   CSS 变量定义
+   ======================================== */
+
+/* 深色主题（默认） */
+:root {
+  /* 主色调 - 和谐蓝色系 */
+  --primary-50: #eff6ff;
+  --primary-100: #dbeafe;
+  --primary-200: #bfdbfe;
+  --primary-300: #93c5fd;
+  --primary-400: #60a5fa;
+  --primary-500: #3b82f6;
+  --primary-600: #2563eb;
+  --primary-700: #1d4ed8;
+  --primary-800: #1e40af;
+  --primary-900: #1e3a8a;
+  
+  --primary-color: #3b82f6;
+  --primary-hover: #2563eb;
+  --primary-active: #1d4ed8;
+  --primary-light: rgba(59, 130, 246, 0.15);
+  --primary-glow: rgba(59, 130, 246, 0.4);
+  
+  /* 背景色 - 精心调制的深色 */
+  --bg-primary: #0d1117;
+  --bg-secondary: #161b22;
+  --bg-tertiary: #21262d;
+  --sidebar-bg: #131920;
+  --editor-bg: #0d1117;
+  --toolbar-bg: #1a222d;
+  --titlebar-bg: #010409;
+  --input-bg: #21262d;
+  --hover-bg: rgba(255, 255, 255, 0.06);
+  --active-bg: rgba(88, 166, 255, 0.18);
+  --badge-bg: rgba(255, 255, 255, 0.08);
+  --overlay-bg: rgba(13, 17, 23, 0.8);
+  
+  /* 文字色 - 层次分明 */
+  --text-primary: #e6edf3;
+  --text-secondary: #8b949e;
+  --text-tertiary: #6e7681;
+  --text-placeholder: #484f58;
+  --text-inverse: #0d1117;
+  
+  /* 边框 - 细微但清晰 */
+  --border-color: #30363d;
+  --border-light: #21262d;
+  --border-focus: #58a6ff;
+  
+  /* 状态色 */
+  --success: #238636;
+  --success-hover: #2ea043;
+  --warning: #d29922;
+  --warning-hover: #e3b341;
+  --error: #da3633;
+  --error-hover: #f85149;
+  --info: #58a6ff;
+  
+  /* 滚动条 */
+  --scrollbar-thumb: #30363d;
+  --scrollbar-thumb-hover: #484f58;
+  --scrollbar-track: transparent;
+  
+  /* 阴影 */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 20px rgba(59, 130, 246, 0.3);
+  
+  /* 间距 */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 24px;
+  --spacing-2xl: 32px;
+  
+  /* 圆角 */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-full: 9999px;
+  
+  /* 过渡时间 */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bounce: 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+  /* 全应用默认字体（侧栏、标题栏、编辑区、弹窗等继承自 body） */
+  --app-font-family: 'Microsoft YaHei', '微软雅黑', 'PingFang SC', 'Hiragino Sans GB', ui-sans-serif, system-ui,
+    sans-serif;
+
+  /* 右侧笔记卡片列表（选中笔记本时） */
+  --notes-card-panel-bg: #1a1d23;
+  --notes-card-panel-header-bg: #161920;
+  --notes-card-bg: #252a32;
+  --notes-card-border: #30363d;
+  --notes-card-hover-border: #484f58;
+  --notes-card-header-title: #e6edf3;
+  --notes-card-title: #f0f3f6;
+  --notes-card-muted: #8b949e;
+  --notes-card-timestamp: #6e8faf;
+  --notes-card-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --notes-card-hover-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  --notes-card-selected-border: #3fb950;
+
+  /* 富文本内自动链接（与正文区分） */
+  --editor-link-url: #4493f8;
+  --editor-link-url-hover: #6cbbff;
+  --editor-link-mail: #c297ff;
+  --editor-link-mail-hover: #ddb8ff;
+}
+
+/* 浅色主题 */
+[data-theme="light"] {
+  /* 主色调 */
+  --primary-color: #0969da;
+  --primary-hover: #0550ae;
+  --primary-active: #033d8b;
+  --primary-light: rgba(9, 105, 218, 0.12);
+  --primary-glow: rgba(9, 105, 218, 0.3);
+  
+  /* 背景色 - 清新的浅色 */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f6f8fa;
+  --bg-tertiary: #f3f4f6;
+  --sidebar-bg: #ffffff;
+  --editor-bg: #ffffff;
+  --toolbar-bg: #f6f8fa;
+  --titlebar-bg: #ffffff;
+  --input-bg: #ffffff;
+  --hover-bg: rgba(0, 0, 0, 0.04);
+  --active-bg: rgba(9, 105, 218, 0.1);
+  --badge-bg: rgba(0, 0, 0, 0.06);
+  --overlay-bg: rgba(255, 255, 255, 0.9);
+  
+  /* 文字色 */
+  --text-primary: #24292f;
+  --text-secondary: #57606a;
+  --text-tertiary: #8c959f;
+  --text-placeholder: #b4bdc4;
+  --text-inverse: #ffffff;
+  
+  /* 边框 */
+  --border-color: #d0d7de;
+  --border-light: #e1e4e8;
+  --border-focus: #0969da;
+  
+  /* 状态色 */
+  --success: #1a7f37;
+  --success-hover: #1f8838;
+  --warning: #9a6700;
+  --warning-hover: #7a4e00;
+  --error: #cf222e;
+  --error-hover: #a40e26;
+  --info: #0969da;
+  
+  /* 滚动条 */
+  --scrollbar-thumb: #c1c9d0;
+  --scrollbar-thumb-hover: #9fa8b1;
+  --scrollbar-track: transparent;
+  
+  /* 阴影 */
+  --shadow-sm: 0 1px 2px rgba(31, 35, 40, 0.04);
+  --shadow-md: 0 3px 10px rgba(31, 35, 40, 0.08);
+  --shadow-lg: 0 8px 24px rgba(31, 35, 40, 0.12);
+  --shadow-glow: 0 0 20px rgba(9, 105, 218, 0.25);
+
+  --notes-card-panel-bg: #f0f2f5;
+  --notes-card-panel-header-bg: #f6f8fa;
+  --notes-card-bg: #ffffff;
+  --notes-card-border: #e1e4e8;
+  --notes-card-hover-border: #d0d7de;
+  --notes-card-header-title: #24292f;
+  --notes-card-title: #1a1a1a;
+  --notes-card-muted: #6b7280;
+  --notes-card-timestamp: #6b90b5;
+  --notes-card-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  --notes-card-hover-shadow: 0 6px 16px rgba(15, 23, 42, 0.1);
+  --notes-card-selected-border: #1a7f37;
+
+  --editor-link-url: #0969da;
+  --editor-link-url-hover: #0550ae;
+  --editor-link-mail: #8250df;
+  --editor-link-mail-hover: #6639ba;
+}
+
+/*
+ * 浅色全局时：仅侧栏使用深色 token，标题栏与编辑区仍为浅色。
+ * 深色全局时：不覆盖侧栏，与主区一致为深色。
+ * 弹窗 Teleport 到 body，始终跟随 html 上的全局主题。
+ */
+[data-theme="light"] .sidebar-pane {
+  --primary-color: #58a6ff;
+  --primary-hover: #79b8ff;
+  --primary-active: #4090e0;
+  --primary-light: rgba(88, 166, 255, 0.2);
+  --primary-glow: rgba(88, 166, 255, 0.45);
+  --bg-primary: #0d1117;
+  --bg-secondary: #161b22;
+  --bg-tertiary: #21262d;
+  --sidebar-bg: #131920;
+  --toolbar-bg: #1a222d;
+  --input-bg: #21262d;
+  --hover-bg: rgba(255, 255, 255, 0.08);
+  --active-bg: rgba(88, 166, 255, 0.22);
+  --badge-bg: rgba(255, 255, 255, 0.08);
+  --text-primary: #e6edf3;
+  --text-secondary: #8b949e;
+  --text-tertiary: #6e7681;
+  --text-placeholder: #484f58;
+  --text-inverse: #0d1117;
+  --border-color: #30363d;
+  --border-light: #21262d;
+  --border-focus: #58a6ff;
+  --scrollbar-thumb: #30363d;
+  --scrollbar-thumb-hover: #484f58;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 20px rgba(59, 130, 246, 0.3);
+}
+
+/* ========================================
+   重置与基础样式
+   ======================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  font-family: var(--app-font-family);
+  font-size: 14px;
+  line-height: 1.5715;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ========================================
+   选中文字样式
+   ======================================== */
+
+::selection {
+  background: var(--primary-light);
+  color: var(--text-primary);
+}
+
+::-moz-selection {
+  background: var(--primary-light);
+  color: var(--text-primary);
+}
+
+/* ========================================
+   滚动条样式 - 精致美化
+   ======================================== */
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 5px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  transition: background var(--transition-fast);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Firefox 滚动条 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+/* ========================================
+   应用容器
+   ======================================== */
+
+#app {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg-primary);
+}
+
+/* ========================================
+   按钮基础样式
+   ======================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  user-select: none;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  background: var(--hover-bg);
+  border-color: var(--border-light);
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-primary {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+  box-shadow: var(--shadow-glow);
+}
+
+.btn-primary:active {
+  background: var(--primary-active);
+  border-color: var(--primary-active);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-secondary);
+}
+
+.btn-ghost:hover {
+  background: var(--hover-bg);
+  color: var(--text-primary);
+}
+
+.btn-danger {
+  background: var(--error);
+  border-color: var(--error);
+  color: white;
+}
+
+.btn-danger:hover {
+  background: var(--error-hover);
+  border-color: var(--error-hover);
+}
+
+/* ========================================
+   输入框样式
+   ======================================== */
+
+.input {
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-primary);
+  background: var(--input-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+  outline: none;
+}
+
+.input:hover {
+  border-color: var(--border-light);
+}
+
+.input:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+.input::placeholder {
+  color: var(--text-placeholder);
+}
+
+.input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background: var(--bg-secondary);
+}
+
+/* ========================================
+   工具提示
+   ======================================== */
+
+[title] {
+  position: relative;
+}
+
+[title]:hover::after {
+  content: attr(title);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(-4px);
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-primary);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  z-index: 1000;
+  pointer-events: none;
+  opacity: 0;
+  animation: tooltipFadeIn 0.2s ease forwards;
+}
+
+@keyframes tooltipFadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+/* ========================================
+   动画定义
+   ======================================== */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* 动画类 */
+.fade-in {
+  animation: fadeIn 0.3s ease;
+}
+
+.slide-down {
+  animation: slideDown 0.3s ease;
+}
+
+.slide-up {
+  animation: slideUp 0.3s ease;
+}
+
+.scale-in {
+  animation: scaleIn 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+/* ========================================
+   过渡效果
+   ======================================== */
+
+.transition-all {
+  transition: all var(--transition-normal);
+}
+
+.transition-colors {
+  transition: color var(--transition-fast), 
+              background-color var(--transition-fast), 
+              border-color var(--transition-fast);
+}
+
+.transition-transform {
+  transition: transform var(--transition-fast);
+}
+
+.transition-opacity {
+  transition: opacity var(--transition-fast);
+}
+
+/* ========================================
+   焦点样式
+   ======================================== */
+
+:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+/* ========================================
+   禁用文本选择
+   ======================================== */
+
+.no-select {
+  user-select: none;
+}
+
+/* ========================================
+   截断文本
+   ======================================== */
+
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ========================================
+   玻璃态效果
+   ======================================== */
+
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+[data-theme="light"] .glass {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+/* ========================================
+   应用内右键菜单（侧栏树 / 编辑器正文）
+   ======================================== */
+
+.np-ctx-menu {
+  position: fixed;
+  z-index: 100001;
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+  background: var(--sidebar-bg, #0d1117);
+  border: 1px solid var(--border-color, #30363d);
+  border-radius: var(--radius-md, 6px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  box-sizing: border-box;
+}
+
+.np-ctx-item {
+  padding: 8px 14px;
+  font-size: 13px;
+  color: var(--text-primary, #e6edf3);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.np-ctx-item:hover {
+  background: var(--hover-bg, rgba(255, 255, 255, 0.06));
+}
+
+.np-ctx-item--with-kbd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.np-ctx-kbd {
+  font-family: var(--app-font-family);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-tertiary, #6e7681);
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.np-ctx-item--danger {
+  color: var(--error, #da3633);
+}
+
+.np-ctx-item--danger:hover {
+  background: rgba(239, 68, 68, 0.12);
+}
+
+.np-ctx-item--disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.np-ctx-sep {
+  height: 1px;
+  margin: 4px 8px;
+  background: var(--border-color, #30363d);
+  list-style: none;
+  padding: 0;
+}

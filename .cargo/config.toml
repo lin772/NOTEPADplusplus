@@ -1,0 +1,16 @@
+# Crates mirror for China: index + crate downloads via rsproxy
+# https://rsproxy.cn/
+[source.crates-io]
+replace-with = "rsproxy-sparse"
+
+[source.rsproxy-sparse]
+registry = "sparse+https://rsproxy.cn/index/"
+
+[net]
+retry = 5
+git-fetch-with-cli = true
+
+# Reduce timeout / HTTP2 errors when pulling large crates (e.g. windows-sys)
+[http]
+timeout = 300
+multiplexing = false
